@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+
+<h1>Student Registration Form</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div style="color:green;
+                    background:#d4edda;
+                    padding:10px;
+                    border:1px solid green;
+                    margin-bottom:15px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
